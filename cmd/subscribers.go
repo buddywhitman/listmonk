@@ -871,11 +871,24 @@ func makeOptinNotifyHook(unsubHeader bool, u *UrlConfig, q *models.Queries, i *i
 		hdr := textproto.MIMEHeader{}
 		hdr.Set(models.EmailHeaderSubscriberUUID, sub.UUID)
 
-		// Attach List-Unsubscribe headers?
+		// Attach List-Unsubscribe headers only when the global setting is on
+		// AND every list in this opt-in batch has per-list header enabled.
+		// (The unsubscribe URL uses a dummy campaign UUID for opt-in emails,
+		// so one-click is non-functional; per-list opt-out lets operators
+		// suppress the header on lists where that matters.)
 		if unsubHeader {
-			unsubURL := fmt.Sprintf(u.UnsubURL, dummyUUID, sub.UUID)
-			hdr.Set("List-Unsubscribe-Post", "List-Unsubscribe=One-Click")
-			hdr.Set("List-Unsubscribe", `<`+unsubURL+`>`)
+			allEnable := true
+			for _, l := range out.Lists {
+				if !l.OptinUnsubscribeHeader {
+					allEnable = false
+					break
+				}
+			}
+			if allEnable {
+				unsubURL := fmt.Sprintf(u.UnsubURL, dummyUUID, sub.UUID)
+				hdr.Set("List-Unsubscribe-Post", "List-Unsubscribe=One-Click")
+				hdr.Set("List-Unsubscribe", `<`+unsubURL+`>`)
+			}
 		}
 
 		// Send the e-mail.

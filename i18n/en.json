@@ -294,6 +294,8 @@
     "lists.newList": "New list",
     "lists.optin": "Opt-in",
     "lists.optinHelp": "Double opt-in sends an e-mail to the subscriber asking for confirmation. On Double opt-in lists, campaigns are only sent to confirmed subscribers.",
+    "lists.optinUnsubscribeHeader": "List-Unsubscribe header",
+    "lists.optinUnsubscribeHeaderHelp": "Include List-Unsubscribe and List-Unsubscribe-Post headers in double opt-in confirmation e-mails. Note: the unsubscribe URL in opt-in e-mails uses a placeholder campaign ID and the one-click action is non-functional by design.",
     "lists.optinTo": "Opt-in to {name}",
     "lists.optins.double": "Double opt-in",
     "lists.optins.single": "Single opt-in",

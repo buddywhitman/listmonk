@@ -54,6 +54,11 @@
             :placeholder="$t('globals.fields.description')" />
         </b-field>
 
+        <b-field v-if="form.optin === 'double'" :message="$t('lists.optinUnsubscribeHeaderHelp')"
+          :label="$t('lists.optinUnsubscribeHeader')">
+          <b-switch v-model="form.optin_unsubscribe_header" name="optin_unsubscribe_header" />
+        </b-field>
+
         <b-field :message="$t('lists.archivedHelp')" :label="$t('lists.archived')">
           <b-switch v-model="isArchived" name="status" />
         </b-field>
@@ -95,6 +100,7 @@ export default Vue.extend({
         name: '',
         type: 'private',
         optin: 'single',
+        optin_unsubscribe_header: true,
         status: 'active',
         tags: [],
       },

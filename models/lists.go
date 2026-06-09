@@ -25,9 +25,14 @@ type List struct {
 	Status           string         `db:"status" json:"status"`
 	Tags             pq.StringArray `db:"tags" json:"tags"`
 	Description      string         `db:"description" json:"description"`
-	SubscriberCount  int            `db:"subscriber_count" json:"subscriber_count"`
-	SubscriberCounts StringIntMap   `db:"subscriber_statuses" json:"subscriber_statuses"`
-	SubscriberID     int            `db:"subscriber_id" json:"-"`
+	// OptinUnsubscribeHeader controls whether the List-Unsubscribe header is
+	// included in double opt-in confirmation e-mails for this list. Defaults
+	// to true (preserves existing behaviour). Set to false on lists where the
+	// non-functional one-click URL (which uses a dummy UUID) is undesirable.
+	OptinUnsubscribeHeader bool         `db:"optin_unsubscribe_header" json:"optin_unsubscribe_header"`
+	SubscriberCount        int          `db:"subscriber_count" json:"subscriber_count"`
+	SubscriberCounts       StringIntMap `db:"subscriber_statuses" json:"subscriber_statuses"`
+	SubscriberID           int          `db:"subscriber_id" json:"-"`
 
 	// This is only relevant when querying the lists of a subscriber.
 	SubscriptionStatus    string    `db:"subscription_status" json:"subscription_status,omitempty"`

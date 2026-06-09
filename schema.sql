@@ -41,10 +41,11 @@ CREATE TABLE lists (
     uuid            uuid NOT NULL UNIQUE,
     name            TEXT NOT NULL,
     type            list_type NOT NULL,
-    optin           list_optin NOT NULL DEFAULT 'single',
-    status          list_status NOT NULL DEFAULT 'active',
-    tags            VARCHAR(100)[],
-    description     TEXT NOT NULL DEFAULT '',
+    optin                      list_optin NOT NULL DEFAULT 'single',
+    optin_unsubscribe_header   BOOLEAN NOT NULL DEFAULT TRUE,
+    status                     list_status NOT NULL DEFAULT 'active',
+    tags                       VARCHAR(100)[],
+    description                TEXT NOT NULL DEFAULT '',
 
     created_at      TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     updated_at      TIMESTAMP WITH TIME ZONE DEFAULT NOW()
